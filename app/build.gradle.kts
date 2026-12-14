@@ -20,10 +20,28 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val projectDebugKeystore = file("${rootDir}/debug.keystore")
+    if (projectDebugKeystore.exists()) {
+        signingConfigs {
+            create("debugConfig") {
+                storeFile = projectDebugKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            if (projectDebugKeystore.exists()) {
+                signingConfig = signingConfigs.getByName("debugConfig")
+            }
+        }
+            versionNameSuffix = "-debug"
+            signingConfig = signingConfigs.getByName("debugConfig")
         }
         release {
             isMinifyEnabled = true

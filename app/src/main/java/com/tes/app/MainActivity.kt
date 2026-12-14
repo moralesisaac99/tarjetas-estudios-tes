@@ -132,11 +132,11 @@ private fun TesRoot(
     val activeTab = MainTab.valueOf(activeTabName)
 
     var conceptStack by rememberSaveable(
-        stateSaver = listSaver(
+        stateSaver = listSaver<List<String>, String>(
             save = { ArrayList(it) },
             restore = { it.toList() }
         )
-    ) { mutableStateOf(emptyList()) }
+    ) { mutableStateOf<List<String>>(emptyList()) }
     var syncStatusBanner by rememberSaveable { mutableStateOf<String?>(null) }
     var settingsFeedback by rememberSaveable { mutableStateOf<String?>(null) }
     var isSyncing by rememberSaveable { mutableStateOf(false) }

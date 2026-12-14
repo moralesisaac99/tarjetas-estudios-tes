@@ -74,14 +74,16 @@ class SafFolderScanner(
 
         for (doc in jsonFiles) {
             val fileName = doc.name ?: continue
-            val rawJson = runCatching {
+            val rawJsonResult = runCatching {
                 context.contentResolver.openInputStream(doc.uri)
                     ?.bufferedReader(Charsets.UTF_8)
                     ?.use { it.readText() }
-            }.getOrElse { err ->
-                errors.add("Lectura '$fileName': ${err.message}")
+            }
+            if (rawJsonResult.isFailure) {
+                errors.add("Lectura '$fileName': ${rawJsonResult.exceptionOrNull()?.message}")
                 continue
             }
+            val rawJson = rawJsonResult.getOrNull()
 
             if (rawJson.isNullOrBlank()) {
                 errors.add("Archivo vacio: '$fileName'")
