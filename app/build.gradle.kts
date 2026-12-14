@@ -6,6 +6,8 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val projectDebugKeystore = rootProject.file("debug.keystore")
+
 android {
     namespace = "com.tes.app"
     compileSdk = 35
@@ -20,7 +22,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    val projectDebugKeystore = file("${rootDir}/debug.keystore")
     if (projectDebugKeystore.exists()) {
         signingConfigs {
             create("debugConfig") {
@@ -39,9 +40,6 @@ android {
             if (projectDebugKeystore.exists()) {
                 signingConfig = signingConfigs.getByName("debugConfig")
             }
-        }
-            versionNameSuffix = "-debug"
-            signingConfig = signingConfigs.getByName("debugConfig")
         }
         release {
             isMinifyEnabled = true
