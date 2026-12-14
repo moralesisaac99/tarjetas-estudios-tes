@@ -1,0 +1,46 @@
+name: Build TES APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Download offline Mermaid bundle
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fSL "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" \
+            -o app/src/main/assets/mermaid.min.js
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+
+      - name: Run unit tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Compile Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload TES Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tes-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

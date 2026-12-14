@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tes.local/schemas/concept_pack.v1.schema.json",
+  "title": "TesConceptPackV1",
+  "type": "object",
+  "required": ["schema_version", "pack_id", "generated_at", "course", "topic", "source_type", "concepts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "course": { "type": "string", "minLength": 1 },
+    "topic": { "type": "string", "minLength": 1 },
+    "source_type": { "enum": ["formal", "class_notes", "mixed"] },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "term", "micro_definition", "detailed_explanation",
+          "concrete_example", "tags", "difficulty", "do_not_confuse_with",
+          "related_concepts", "citations", "search_links", "visual"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "term": { "type": "string", "minLength": 1 },
+          "micro_definition": { "type": "string", "minLength": 1, "maxLength": 180 },
+          "detailed_explanation": { "type": "string", "minLength": 1 },
+          "concrete_example": { "type": "string", "minLength": 1 },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "do_not_confuse_with": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["term", "difference"],
+              "additionalProperties": false,
+              "properties": {
+                "term": { "type": "string", "minLength": 1 },
+                "difference": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "related_concepts": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["author", "year", "work", "locator", "quote"],
+              "additionalProperties": false,
+              "properties": {
+                "author": { "type": ["string", "null"] },
+                "year": { "type": ["integer", "null"] },
+                "work": { "type": ["string", "null"] },
+                "locator": { "type": ["string", "null"] },
+                "quote": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "search_links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "engine", "query"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "engine": { "enum": ["google_scholar", "wikipedia", "scielo", "jstor", "web"] },
+                "query": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "visual": {
+            "type": "object",
+            "required": ["kind", "mermaid_code", "wikimedia_query", "local_media_file", "caption"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["mermaid", "wikimedia_query", "local_media", "none"] },
+              "mermaid_code": { "type": ["string", "null"] },
+              "wikimedia_query": { "type": ["string", "null"] },
+              "local_media_file": { "type": ["string", "null"] },
+              "caption": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

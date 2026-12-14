@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "pack_id": "2026-12-12-economia-publica-bienes-publicos",
+  "generated_at": "2026-12-12T23:00:00Z",
+  "course": "Economia Publica",
+  "topic": "Fallos de mercado y bienes publicos",
+  "source_type": "formal",
+  "concepts": [
+    {
+      "id": "bien-publico-puro",
+      "term": "Bien publico puro",
+      "micro_definition": "Bien caracterizado simultaneamente por no rivalidad en el consumo y no exclusion de usuarios, lo que impide su provision eficiente por el mercado.",
+      "detailed_explanation": "Un bien publico puro cumple dos propiedades estructurales: el consumo por un individuo adicional tiene coste marginal nulo (no rivalidad) y resulta tecnicamente imposible o prohibitivamente costoso excluir a quienes no pagan (no exclusion). Esto genera incentivos al comportamiento free-rider y justifica la provision o financiacion publica.",
+      "concrete_example": "El alumbrado publico o la defensa nacional: que un ciudadano adicional se beneficie no reduce la disponibilidad para los demas ni permite cobrarle peaje individual.",
+      "tags": ["bienes-publicos", "fallos-de-mercado", "microeconomia"],
+      "difficulty": 2,
+      "do_not_confuse_with": [
+        {
+          "term": "Bien comun (recurso de uso comun)",
+          "difference": "El bien comun tambien es no excluyente, pero si es rival en el consumo, por lo que sufre sobreexplotacion."
+        },
+        {
+          "term": "Bien club",
+          "difference": "El bien club es no rival hasta la congestion, pero si permite excluir a quienes no pagan una membresia."
+        }
+      ],
+      "related_concepts": ["problema-free-rider"],
+      "citations": [
+        {
+          "author": "Stiglitz, J. E.",
+          "year": 2000,
+          "work": "La economia del sector publico",
+          "locator": "Cap. 6",
+          "quote": null
+        }
+      ],
+      "search_links": [
+        {
+          "label": "Google Scholar: bienes publicos puros",
+          "engine": "google_scholar",
+          "query": "Samuelson pure public goods non-rivalry non-excludability"
+        },
+        {
+          "label": "Wikipedia: Bien publico",
+          "engine": "wikipedia",
+          "query": "Bien publico economia"
+        }
+      ],
+      "visual": {
+        "kind": "mermaid",
+        "mermaid_code": "graph TD\n  A[No rivalidad] --> C[Bien Publico Puro]\n  B[No exclusion] --> C\n  C --> D[Incentivo Free-Rider]\n  D --> E[Subprovision de mercado]",
+        "wikimedia_query": null,
+        "local_media_file": null,
+        "caption": "Estructura causal del fallo de mercado en bienes publicos puros."
+      }
+    },
+    {
+      "id": "problema-free-rider",
+      "term": "Problema del polizon (free-rider)",
+      "micro_definition": "Incentivo estrategico a ocultar la disposicion a pagar por un bien no excluyente esperando disfrutarlo gracias a la contribucion de otros.",
+      "detailed_explanation": "Cuando no se puede excluir a los no pagadores, cada agente racional compara el beneficio de contribuir con el de abstenerse. Si el grupo es grande, su aporte individual apenas altera la provision total, por lo que el equilibrio dominante lleva a la subprovision o al colapso de la financiacion voluntaria.",
+      "concrete_example": "Financiacion voluntaria de una red comunitaria de alerta temprana: los vecinos esperan beneficiarse del sistema aunque no aporten cuotas.",
+      "tags": ["accion-colectiva", "bienes-publicos", "incentivos"],
+      "difficulty": 2,
+      "do_not_confuse_with": [
+        {
+          "term": "Riesgo moral",
+          "difference": "El riesgo moral ocurre tras firmar un contrato por asimetria de informacion sobre acciones ocultas, no por no exclusion de un bien."
+        }
+      ],
+      "related_concepts": ["bien-publico-puro"],
+      "citations": [],
+      "search_links": [
+        {
+          "label": "Google Scholar: free-rider problem",
+          "engine": "google_scholar",
+          "query": "Olson logic of collective action free rider problem"
+        }
+      ],
+      "visual": {
+        "kind": "none",
+        "mermaid_code": null,
+        "wikimedia_query": null,
+        "local_media_file": null,
+        "caption": null
+      }
+    }
+  ]
+}
